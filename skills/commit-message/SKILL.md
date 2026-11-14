@@ -3,7 +3,7 @@ name: commit-message
 description: Propose a short git commit title and body from staged and working-tree changes. Use when the user invokes /commit-message.
 disable-model-invocation: true
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 Propose a short commit title + body message for the changes (staged and in the working tree).
@@ -44,6 +44,12 @@ Put **comments** after **purpose**. Separate paragraphs with a blank line.
 Wrap body lines at 72 characters. Do not break a line before 67 characters. These minimum and maximum wrapping lengths are more constraining than the default structure. Adjust them only if it is obvious from the commit history, the context, the documentation (`AGENTS.md`, `CONTRIBUTING.md`, `README.md`), or the user's request that the project uses different rules.
 
 If the commit allows closing the **current issue**, add `Close #<issue-number>` or `Fix #<issue-number>` as a **trailer**. If the **trailer** is present, add one blank line before it.
+
+## Styling guidelines
+
+Unless the user requests otherwise, or the project uses different conventions, use the following styling guidelines:
+
+- Quote inline code and symbols with backticks.
 
 ## Reply
 
