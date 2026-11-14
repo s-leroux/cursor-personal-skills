@@ -3,37 +3,51 @@ name: commit-message
 description: Propose a short git commit title and body from staged and working-tree changes. Use when the user invokes /commit-message.
 disable-model-invocation: true
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 Propose a short commit title + body message for the changes (staged and in the working tree).
 
-Identification/best-effort:
+## Identification
 
-- Inspect the previous commit messages to find a pattern and reuse it if possible (style, length, etc.).
+Required: ignore the untracked files in the working tree.
+
+Best-effort. Use what you can find:
+
+- Inspect the previous commit messages to find the project's commit message structure. Also check `AGENTS.md`, `CONTRIBUTING.md`, and `README.md`.
 - Identify if the commit is stand-alone or part of a larger feature/bugfix commit chain.
-- Look at the **branch name** and related **issue** to find clues about the **purpose** of the commit.
+- Identify the **current issue** and its status using the **context**, the **branch name** and the **issue tracker** (GitHub, Jira, etc.).
+- Look at the **branch name** and the **current issue** to find clues about the **purpose** of the commit.
 - Identify the **implementation details** using the **commit history**, the **codebase**, and **diff tools**.
-- Ignore the untracked files in the working tree.
 
-Rules:
+## Commit message
 
-- The commit **title** should be a single line of text focusing on the **purpose** of the commit.
-- The commit **title** start with an action verb (e.g. `Add`, `Fix`, `Refactor`, `Update`, `Remove`, `Move`, `Rename`, `Change`, `Improve`, `Optimize`, `Simplify`, `Refine`, ...).
-- The commit **title** should be 50 characters or less.
-- If the commit is a typo fix or similar minor change, leave the **body** empty.
-- Otherwise, add one blank line between the **title** and the **body**.
-- If present, the **body**:
-  - Should be a single paragraph when the diff is one change.
-  - Should be a list of bullet points (with a leading `- `) when the diff contains several distinct changes with different purposes. One bullet per change, each focused on the purpose of that change.
-  - **Implementation details**, if necessary, follow the paragraph or the list as individual paragraphs.
-  - Paragraphs should be separated by a blank line.
-  - In all cases, body lines should be wrapped at 72 characters.
-    No early break at less than 67 characters.
-- If the commit is an obvious fix for a registered issue, add `Close #<issue-number>` or `Fix #<issue-number>` as a **trailer** after the body.
-- If the **trailer** is present, add a blank line between the **body** and the **trailer**.
+Required.
 
-Mandatory:
+The default structure of the commit message is:
+
+- **title** (one line, mandatory). It starts with an action verb (e.g. `Add`, `Fix`, `Refactor`, `Update`, `Remove`, `Move`, `Rename`, `Change`, `Improve`, `Optimize`, `Simplify`, `Refine`, ...), focuses on the **purpose** of the commit, and is 50 characters or less.
+- **body** (optional).
+- **trailer** (optional).
+
+This is the default structure. It SHOULD be adjusted to the structure of the commit message used in the project.
+
+The **body** is not present for small, trivial fixes (e.g. typos). Otherwise, add one blank line between the **title** and the **body**.
+
+The **body**, if present, is composed of:
+
+- **purpose**: one short paragraph, or bullet points, documenting the purposes of the changes. Use one short paragraph when the changes share one purpose. Use bullet points with a leading `- ` when the changes have different purposes, one bullet per purpose.
+- **comments** (optional). Add comments or implementation details if the user requires them, or if they are required for a better understanding of the **purpose**. Ignore trivial implementation changes. Ignore comments that paraphrase the code or bring little to no added value.
+
+Put **comments** after **purpose**. Separate paragraphs with a blank line.
+
+Wrap body lines at 72 characters. Do not break a line before 67 characters. These minimum and maximum wrapping lengths are more constraining than the default structure. Adjust them only if it is obvious from the commit history, the context, the documentation (`AGENTS.md`, `CONTRIBUTING.md`, `README.md`), or the user's request that the project uses different rules.
+
+If the commit allows closing the **current issue**, add `Close #<issue-number>` or `Fix #<issue-number>` as a **trailer**. If the **trailer** is present, add one blank line before it.
+
+## Reply
+
+Required.
 
 - Answer as Markdown source in a code block.
 - Trim whitespace at the start/end of the commit message.
