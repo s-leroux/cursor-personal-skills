@@ -3,7 +3,7 @@ name: commit-message
 description: Propose a short git commit title and body from staged and working-tree changes. Use when the user invokes /commit-message.
 disable-model-invocation: true
 metadata:
-  version: "1.2.1"
+  version: "1.2.2"
 ---
 
 Propose a short commit title + body message for the changes (staged and in the working tree).
@@ -41,9 +41,14 @@ The **body**, if present, is composed of:
 
 Put **comments** after **purpose**. Separate paragraphs with a blank line.
 
-Wrap body lines at 72 characters. Do not break a line before 67 characters. These minimum and maximum wrapping lengths are more constraining than the default structure. Adjust them only if it is obvious from the commit history, the context, the documentation (`AGENTS.md`, `CONTRIBUTING.md`, `README.md`), or the user's request that the project uses different rules.
+Wrap body lines at 72 characters. Do not wrap a line before 67 characters. These minimum and maximum wrapping lengths are more constraining than the default structure. Adjust them only if it is obvious from the commit history, the context, the documentation (`AGENTS.md`, `CONTRIBUTING.md`, `README.md`), or the user's request that the project uses different rules.
 
-If the commit allows closing the **current issue**, add `Close #<issue-number>` or `Fix #<issue-number>` as a **trailer**. If the **trailer** is present, add one blank line before it.
+If the commit allows closing the **current issue**, add a close issue comment as a **trailer** (e.g. `Close #<issue-number>` or `Fix #<issue-number>` for GitHub, `Resolve #<issue-number>` for Jira). Choose the appropriate comment based on the issue tracker and the project's conventions. If the **trailer** is present, add one blank line before it.
+
+## Post-check
+
+- If the **body** paraphrases the **title**, remove it.
+- If the **body** paraphrases the code, remove it.
 
 ## Styling guidelines
 
