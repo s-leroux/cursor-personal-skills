@@ -23,4 +23,5 @@ rsync -av ~/.cursor/skills/ skills/
 ## Skills
 
 - [`commit-message`](skills/commit-message/SKILL.md) — propose a git commit title and body (`/commit-message`)
+- [`editorial-review`](skills/editorial-review/SKILL.md) — review text for grammar, spelling, punctuation, vocabulary, and factual errors (`/editorial-review`)
 - [`xxx-to-github-issues`](skills/xxx-to-github-issues/SKILL.md) — convert `XXX` comments into tracked GitHub issues and re-point the source comments at those issues
