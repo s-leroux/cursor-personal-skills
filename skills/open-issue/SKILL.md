@@ -3,7 +3,7 @@ name: open-issue
 description: Start work on a tracker issue by resolving its provider and identifier, loading the issue, persisting the current issue for later skills, checking the git branch, and proposing a short plan. Use when the user invokes /open-issue, for example `/open-issue GitHub issue #999`.
 disable-model-invocation: true
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 Start work on one tracker issue. Load it, check the branch, persist its identity, and propose a short plan. Do not implement the issue.
@@ -127,7 +127,7 @@ Otherwise use `issue/<id>-<short-slug>` when the repository uses `/` in branch n
 
 After a successful fetch:
 
-- **Required.** prepare a summary of the issue, including changes and decisions made in the issue's comments;
+- **Required.** prepare a summary of the issue, including changes and decisions made in the issue's comments — do not invent anything, discard weasel words, replace confusing or ambiguous language with clear and precise language, replace generic language and abstract requirements with concrete tasks;
 - **Required.** based on the codebase, report closed, stale, obsolete, or already fixed statements from the issue's description and comments;
 - **Best-effort.** if the provider allows it and if the issue is currently unassigned, assign the issue to the current user;
 - **Best-effort.** if the provider allows it and if the issue is "open", "todo", "backlog", "planned", "waiting for", or any equivalent meaning it is not yet started, set the issue to "in progress" or equivalent;
